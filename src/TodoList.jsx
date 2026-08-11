@@ -35,7 +35,7 @@ export default function TodoList() {
 
       <ul>
         {todos.map((todo, i) => (
-          <li key={i}>
+          <li key={todo.id}>
             <input
               type="checkbox"
               checked={todo.done}
