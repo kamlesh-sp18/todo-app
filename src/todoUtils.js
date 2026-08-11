@@ -1,27 +1,21 @@
 // Helpers for the todo list feature.
 
 export function addTodo(todos, text) {
-  todos.push({ id: todos.length + 1, text: text, done: false });
+  const newTodos = [...todos, { id: todos.length + 1, text: text, done: false }];
+  return newTodos;
   return todos;
 }
 
 export function toggleTodo(todos, id) {
-  for (var i = 0; i < todos.length; i++) {
-    if (todos[i].id == id) {
-      todos[i].done = !todos[i].done;
-    }
-  }
+const newTodos = todos.map(todo => 
+    todo.id === id ? { ...todo, done: !todo.done } : todo
+  );
+  return newTodos;
   return todos;
 }
 
 export function removeTodo(todos, id) {
-  var result = [];
-  for (var i = 0; i < todos.length; i++) {
-    if (todos[i].id != id) {
-      result.push(todos[i]);
-    }
-  }
-  return result;
+  return todos.filter(todo => todo.id !== id);
 }
 
 export function findDuplicates(todos) {
@@ -47,7 +41,8 @@ export function countDone(todos) {
 }
 
 export function saveTodos(todos) {
-  localStorage.setItem('todos', JSON.stringify(todos));
+  // Implement a debounce mechanism around this function when integrating.
+localStorage.setItem('todos', JSON.stringify(todos));
 }
 
 export function loadTodos() {
