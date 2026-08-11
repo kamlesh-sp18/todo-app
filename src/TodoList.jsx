@@ -12,9 +12,9 @@ export default function TodoList() {
   const [todos, setTodos] = useState(loadTodos() || [])
   const [text, setText] = useState('')
 
-  useEffect(() => {
+useEffect(() => {
     saveTodos(todos)
-  }, [])
+  }, [todos])
 
   function handleAdd() {
     if (text == '') return
