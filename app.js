@@ -1,11 +1,35 @@
 const input = document.getElementById("todo-input");
 const addBtn = document.getElementById("add-btn");
 const todoList = document.getElementById("todo-list");
+const searchInput = document.getElementById("search-input");
 
 addBtn.addEventListener("click", addTodo);
 input.addEventListener("keypress", function (e) {
   if (e.key === "Enter") addTodo();
 });
+searchInput.addEventListener("input", filterTodos);
+
+function highlightMatch(text, query) {
+  const regex = new RegExp(`(${query})`, "gi");
+  return text.replace(regex, "<mark>$1</mark>");
+}
+
+function filterTodos() {
+  const query = searchInput.value;
+  const items = todoList.querySelectorAll("li");
+
+  items.forEach((li) => {
+    const span = li.querySelector("span");
+    const text = span.textContent;
+
+    if (!query || text.includes(query)) {
+      li.style.display = "";
+      span.innerHTML = query ? highlightMatch(text, query) : text;
+    } else {
+      li.style.display = "none";
+    }
+  });
+}
 
 function getTodos() {
   return JSON.parse(localStorage.getItem("todos") || "[]");
