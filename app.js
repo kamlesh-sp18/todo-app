@@ -83,7 +83,7 @@ searchInput.addEventListener("input", function () {
   const q = searchInput.value;
   todoList.querySelectorAll("li span").forEach(function (s) {
     var text = s.textContent;
-    s.innerHTML = q ? text.replace(q, "<mark>" + q + "</mark>") : text;
+    s.textContent = q ? text.replace(q, q) : text;
   });
 });
 
